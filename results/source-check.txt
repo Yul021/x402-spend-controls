@@ -37,3 +37,71 @@ x402-test@1.0.0 /Users/xuan/x402-test
 393-                    payTo: normalizePayee(req.network, req.payTo),
 394-                });
 395-                writeRecordedEntry(context, entry);
+--- lock (in-process) ---
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/apply.js:18:const STORE_ASSET_MUTEX = new WeakMap();
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/apply.js:62:const getStoreMutex = (store) => {
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/apply.js:63:    const existing = STORE_ASSET_MUTEX.get(store);
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/apply.js:67:    STORE_ASSET_MUTEX.set(store, created);
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/apply.js:254:    const localAssetMutex = new Map();
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/apply.js:268:        const lockMap = sharedStoreKey ? getStoreMutex(sharedStoreKey) : localAssetMutex;
+--- store interface and allowedAssets ---
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-9-/**
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js:10: * Default in-memory SpendStore backed by a plain array.
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-11- */
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js:12:class InMemorySpendStore {
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-13-    entries = [];
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-14-    /**
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-15-     * Returns the current entry count.
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-16-     *
+--
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-26-     */
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js:27:    async load() {
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-28-        return this.entries;
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-29-    }
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-30-    /**
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-31-     * Adds a single entry to the store.
+--
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-34-     */
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js:35:    async append(entry) {
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-36-        this.entries.push(entry);
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-37-    }
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-38-    /**
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-39-     * Drops entries older than `olderThanMs`.
+--
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-70-/**
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js:71: * Tracks spend per asset in an append-only ledger.
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-72- */
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-73-export class SpendTracker {
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-74-    store;
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-75-    maxLedgerEntries;
+--
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-82-    constructor(options = {}) {
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js:83:        this.store = options.store ?? new InMemorySpendStore();
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-84-        this.maxLedgerEntries = options.maxLedgerEntries ?? DEFAULT_MAX_LEDGER_ENTRIES;
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-85-        if (!Number.isInteger(this.maxLedgerEntries) || this.maxLedgerEntries <= 0) {
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-86-            throw new SpendControlError("configuration_invalid", `maxLedgerEntries must be a positive integer, received ${this.maxLedgerEntries}`, { input: options.maxLedgerEntries });
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-87-        }
+--
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-112-            ? await this.store.size()
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js:113:            : (await this.store.load()).length;
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-114-        if (currentSize >= this.maxLedgerEntries) {
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-115-            throw new SpendControlError("ledger_capacity_exceeded", `SpendTracker ledger is full (maxLedgerEntries=${this.maxLedgerEntries}); rejecting new spend record to prevent under-counting.`);
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-116-        }
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js:117:        await this.store.append(entry);
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-118-        return entry;
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-119-    }
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-120-    /**
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-121-     * Sum atomic amounts for the given asset, optionally restricted to entries
+--
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-131-        let sum = 0n;
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js:132:        const entries = await this.store.load();
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-133-        for (const entry of entries) {
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-134-            if (query.since !== undefined && entry.at < query.since)
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-135-                continue;
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-136-            if (entry.asset !== query.asset)
+--
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-178-    async entries() {
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js:179:        return this.store.load();
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-180-    }
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-181-}
+node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-182-//# sourceMappingURL=spend-tracker.js.map
