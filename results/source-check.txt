@@ -105,3 +105,31 @@ node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js:179:       
 node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-180-    }
 node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-181-}
 node_modules/@coinbase/cdp-sdk/_esm/x402/guardrails/spend-tracker.js-182-//# sourceMappingURL=spend-tracker.js.map
+--- allowedAssets (type declarations) ---
+141-    maxCumulativeSpend?: Amount;
+142-    maxCumulativeSpendWindow?: Duration;
+143-    allowedNetworks?: Network[];
+144:    allowedAssets?: Asset[];
+145-    allowedPayees?: Address[];
+146-    onApproachingLimit?: (spent: Amount, limit: Amount) => void;
+147-    approachingLimitThresholds?: number[];
+--- allowedAssets (type declarations) ---
+141-    maxCumulativeSpend?: Amount;
+142-    maxCumulativeSpendWindow?: Duration;
+143-    allowedNetworks?: Network[];
+144:    allowedAssets?: Asset[];
+145-    allowedPayees?: Address[];
+146-    onApproachingLimit?: (spent: Amount, limit: Amount) => void;
+147-    approachingLimitThresholds?: number[];
+--- asset scoping (type declarations, lines 11-15 and 128-133) ---
+ * A payment amount in base units (the smallest denomination for the asset),
+ * optionally scoped to a specific asset.
+ *
+ * - `atomic` is a non-negative integer. Strings are accepted for convenience.
+ * - `asset` is optional but recommended. When set, caps and totals are scoped to that asset.
+export type SpendControls = {
+    /**
+     * Hard per-payment cap. If `asset` is set the cap only applies to payments in
+     * that asset — payments in any other asset are left uncapped by this field
+     * (atomic units are not comparable across assets with different decimals).
+     * Omit `asset` to cap every payment by raw atomic amount.
