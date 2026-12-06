@@ -45,3 +45,13 @@ Run them with `bash run_extra.sh`. Outputs are saved under `results/extra-<times
 - E11 layered controls: `layered.ts` against `mock3.ts` (a seller with a different payee on every path)
 
 `filestore.ts` is a toy store for the experiment, not a production store such as Redis.
+
+## Extra experiments (E9 to E11)
+
+Run them with `bash run_extra.sh`. Outputs are saved under `results/extra-<timestamp>/`.
+
+- E9 durable store, restart: `durable.ts` with `filestore.ts` (a toy file-backed ledger passed through the SDK's `store` option)
+- E10 two processes sharing one store: `durable.ts` started twice at the same time, with `CUM_CAP` and `LATENCY_MS` (simulated read latency of a networked store)
+- E11 layered controls: `layered.ts` against `mock3.ts` (a seller with a different payee on every path)
+
+`filestore.ts` is a toy store for the experiment, not a production store such as Redis.
