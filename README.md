@@ -61,3 +61,5 @@ Run them with `bash run_extra.sh`. Outputs are saved under `results/extra-<times
 Yuxuan Liao and Jason Chen, for CPSC 3640/5400 (Fall 2026).
 
 The index of raw outputs is in `RESULTS.md`.
+
+To install the exact versions that we used, run `npm ci` in this folder (it reads package-lock.json) instead of the install command above.
