@@ -1,0 +1,39 @@
+x402-test@1.0.0 /Users/xuan/x402-test
+└── @coinbase/cdp-sdk@1.62.0
+
+--- Always confirm ---
+526-    /*
+527:     * Always confirm: by the time this fires the authorization is already
+528-     * transmitted and independently redeemable, so a self-reported failure
+529-     * isn't a trustworthy reason to release counted spend.
+530-     */
+531-    const paymentResponseHook = async (ctx) => {
+532-        await registry.confirm(ctx.paymentPayload);
+533-    };
+--- removeEntry ---
+456-            try {
+457:                await tracker.removeEntry(pending.entry);
+458-            }
+459-            catch (e) {
+460-                // eslint-disable-next-line no-console
+461-                console.warn("[@coinbase/cdp-sdk/x402] SpendTracker rollback failed:", e);
+462-            }
+463-        });
+--
+494-            try {
+495:                await tracker.removeEntry(recordedEntry);
+496-            }
+497-            catch (e) {
+498-                // eslint-disable-next-line no-console
+499-                console.warn("[@coinbase/cdp-sdk/x402] SpendTracker rollback failed:", e);
+500-            }
+501-        });
+--- tracker.record ---
+388-                }
+389:                const entry = await tracker.record({
+390-                    atomicAmount: atomic,
+391-                    asset: normalizedReqAsset,
+392-                    network: req.network,
+393-                    payTo: normalizePayee(req.network, req.payTo),
+394-                });
+395-                writeRecordedEntry(context, entry);
