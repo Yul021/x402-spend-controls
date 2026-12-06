@@ -55,3 +55,7 @@ Run them with `bash run_extra.sh`. Outputs are saved under `results/extra-<times
 - E11 layered controls: `layered.ts` against `mock3.ts` (a seller with a different payee on every path)
 
 `filestore.ts` is a toy store for the experiment, not a production store such as Redis.
+
+## Team
+
+Yuxuan Liao and Jason Chen, for CPSC 3640/5400 (Fall 2026).
