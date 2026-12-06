@@ -59,3 +59,5 @@ Run them with `bash run_extra.sh`. Outputs are saved under `results/extra-<times
 ## Team
 
 Yuxuan Liao and Jason Chen, for CPSC 3640/5400 (Fall 2026).
+
+The index of raw outputs is in `RESULTS.md`.

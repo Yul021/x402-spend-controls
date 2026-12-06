@@ -39,3 +39,7 @@ The outputs of our first run of E1 to E5, and of an earlier set of ten E10 runs,
 ## Notes
 
 The public demo seller sometimes rejected authorizations with HTTP 402, so counts of HTTP 200 responses vary between runs. The number of authorizations created, which the SDK counts, is stable.
+
+## Early output
+
+`results/first-run/results-fail502.txt` is the saved output of an early run of the failed-payment experiment (E6) against the 502 mock seller. It was moved there from the repository root.
