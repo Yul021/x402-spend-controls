@@ -1,0 +1,10 @@
+latency=0ms run=1 ledger entries=2 (cap allows 1); authorizations per process: 1 and 1
+latency=0ms run=2 ledger entries=1 (cap allows 1); authorizations per process: 1 and 0
+latency=0ms run=3 ledger entries=1 (cap allows 1); authorizations per process: 1 and 0
+latency=0ms run=4 ledger entries=1 (cap allows 1); authorizations per process: 0 and 1
+latency=0ms run=5 ledger entries=2 (cap allows 1); authorizations per process: 1 and 1
+latency=50ms run=1 ledger entries=2 (cap allows 1); authorizations per process: 1 and 1
+latency=50ms run=2 ledger entries=2 (cap allows 1); authorizations per process: 1 and 1
+latency=50ms run=3 ledger entries=2 (cap allows 1); authorizations per process: 1 and 1
+latency=50ms run=4 ledger entries=2 (cap allows 1); authorizations per process: 1 and 1
+latency=50ms run=5 ledger entries=2 (cap allows 1); authorizations per process: 1 and 1
